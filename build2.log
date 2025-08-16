@@ -1,0 +1,88 @@
+
+> my-v0-project@0.1.0 build
+> next build
+
+   ▲ Next.js 15.2.4
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ⚠ Compiled with warnings
+
+./app/api/admin/dashboard/route.ts
+Attempted import error: 'handleApiError' is not exported from '@/lib/api-error' (imported as 'handleApiError').
+
+Import trace for requested module:
+./app/api/admin/dashboard/route.ts
+
+./app/api/admin/projects/bulk/route.ts
+Attempted import error: 'handleApiError' is not exported from '@/lib/api-error' (imported as 'handleApiError').
+
+Import trace for requested module:
+./app/api/admin/projects/bulk/route.ts
+
+./app/api/admin/projects/bulk/route.ts
+Attempted import error: 'handleApiError' is not exported from '@/lib/api-error' (imported as 'handleApiError').
+
+Import trace for requested module:
+./app/api/admin/projects/bulk/route.ts
+
+<w> [webpack.cache.PackFileCacheStrategy] Skipped not serializable cache item 'Compilation/modules|/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/app/globals.css': No serializer registered for PostCSSSyntaxError
+<w> while serializing webpack/lib/cache/PackFileCacheStrategy.PackContentItems -> webpack/lib/NormalModule -> webpack/lib/ModuleBuildError -> PostCSSSyntaxError
+Failed to compile.
+
+./app/globals.css:387:3
+Syntax error: /home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/app/globals.css The `text-secondary` class does not exist. If `text-secondary` is a custom class, make sure it is defined within a `@layer` directive.
+
+  385 | .rotating-words span:nth-child(2) {
+  386 |   animation-delay: 3s;
+> 387 |   @apply text-secondary;
+      |   ^
+  388 | }
+  389 |
+
+./app/globals.css
+Syntax error: /home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/app/globals.css The `via-secondary` class does not exist. If `via-secondary` is a custom class, make sure it is defined within a `@layer` directive. (95:3)
+
+  93 | /* Improved gradient text that works in both light and dark modes */
+  94 | .gradient-text {
+> 95 |   @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+     |   ^
+  96 | }
+  97 | 
+
+    at tryRunOrWebpackError (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:316142)
+    at __webpack_require_module__ (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:131548)
+    at __nested_webpack_require_161494__ (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:130983)
+    at /home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:131840
+    at symbolIterator (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/neo-async/async.js:1:14444)
+    at done (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/neo-async/async.js:1:14824)
+    at Hook.eval [as callAsync] (eval at create (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:14:9224), <anonymous>:15:1)
+    at Hook.CALL_ASYNC_DELEGATE [as _callAsync] (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:14:6378)
+    at /home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:130703
+    at symbolIterator (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/neo-async/async.js:1:14402)
+-- inner error --
+Syntax error: /home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/app/globals.css The `via-secondary` class does not exist. If `via-secondary` is a custom class, make sure it is defined within a `@layer` directive. (95:3)
+
+  93 | /* Improved gradient text that works in both light and dark modes */
+  94 | .gradient-text {
+> 95 |   @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+     |   ^
+  96 | }
+  97 | 
+
+    at Object.<anonymous> (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/app/globals.css:1:7)
+    at /home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:962742
+    at Hook.eval [as call] (eval at create (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:14:9002), <anonymous>:7:1)
+    at Hook.CALL_DELEGATE [as _call] (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:14:6272)
+    at /home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:131581
+    at tryRunOrWebpackError (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:316096)
+    at __webpack_require_module__ (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:131548)
+    at __nested_webpack_require_161494__ (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:130983)
+    at /home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/webpack/bundle5.js:29:131840
+    at symbolIterator (/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/compiled/neo-async/async.js:1:14444)
+
+Generated code for /home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!/home/yakub/Desktop/Projects/GARAYN (2)-zip/GARAYN/app/globals.css
+
+Import trace for requested module:
+./app/globals.css
+

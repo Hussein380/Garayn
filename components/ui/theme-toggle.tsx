@@ -1,36 +1,36 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { useTheme } from "next-themes"
-import { Button } from "@/components/ui/button"
-import { MoonIcon, SunIcon } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
+import { MoonIcon, SunIcon } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-  const [isTransitioning, setIsTransitioning] = useState(false)
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   // Wait for component to mount to avoid hydration mismatch
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    setMounted(true);
+  }, []);
 
   const toggleTheme = () => {
-    setIsTransitioning(true)
+    setIsTransitioning(true);
 
     // Small delay to allow transition overlay to appear
     setTimeout(() => {
-      setTheme(theme === "dark" ? "light" : "dark")
+      setTheme(theme === "dark" ? "light" : "dark");
 
       // Remove transition overlay after theme has changed
       setTimeout(() => {
-        setIsTransitioning(false)
-      }, 500)
-    }, 100)
-  }
+        setIsTransitioning(false);
+      }, 500);
+    }, 100);
+  };
 
-  if (!mounted) return null
+  if (!mounted) return null;
 
   return (
     <>
@@ -38,7 +38,7 @@ export default function ThemeToggle() {
         variant="outline"
         size="icon"
         onClick={toggleTheme}
-        className="rounded-full border border-primary/20 bg-background/50 backdrop-blur-sm"
+        className="rounded-full border border-border/20 bg-background/50 backdrop-blur-sm hover:bg-primary/10"
         aria-label="Toggle theme"
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -67,7 +67,9 @@ export default function ThemeToggle() {
       </Button>
 
       {/* Theme transition overlay */}
-      <div className={`mode-transition-overlay ${isTransitioning ? "active" : ""}`}></div>
+      {isTransitioning && (
+        <div className="fixed inset-0 bg-background/50 backdrop-blur-sm z-50 pointer-events-none transition-opacity duration-300" />
+      )}
     </>
-  )
+  );
 }

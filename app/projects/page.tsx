@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { motion } from "framer-motion"
-import { ArrowLeft, ExternalLink, Filter, Search } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
+import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { ArrowLeft, ExternalLink, Filter, Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,23 +15,44 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   DropdownMenuCheckboxItem,
-} from "@/components/ui/dropdown-menu"
-import Navbar from "@/components/navbar"
-import Footer from "@/components/footer"
-import ParticleBackground from "@/components/particle-background"
-import ProjectCard from "@/components/ProjectCard"
+} from "@/components/ui/dropdown-menu";
+import Navbar from "@/components/layout/navbar";
+import Footer from "@/components/footer";
+import ParticleBackground from "@/components/particle-background";
+import ProjectCard from "@/components/ProjectCard";
 
 // Categories and technologies for filtering
-const CATEGORIES = ["All", "Web Development", "Dashboard", "Automation", "Mobile App", "AI Integration"]
-const TECHNOLOGIES = ["All", "Next.js", "React", "Node.js", "MongoDB", "Stripe", "Tailwind CSS", "Material UI", "Express", "Python", "OpenAI", "FastAPI"]
-const YEARS = ["All", "2023", "2022", "2021"]
+const CATEGORIES = [
+  "All",
+  "Web Development",
+  "Dashboard",
+  "Automation",
+  "Mobile App",
+  "AI Integration",
+];
+const TECHNOLOGIES = [
+  "All",
+  "Next.js",
+  "React",
+  "Node.js",
+  "MongoDB",
+  "Stripe",
+  "Tailwind CSS",
+  "Material UI",
+  "Express",
+  "Python",
+  "OpenAI",
+  "FastAPI",
+];
+const YEARS = ["All", "2023", "2022", "2021"];
 
 // This will be replaced with data from your backend
 const ALL_PROJECTS = [
   {
     id: "1",
     title: "E-Commerce Platform",
-    description: "A modern e-commerce platform with advanced filtering, cart functionality, and secure checkout.",
+    description:
+      "A modern e-commerce platform with advanced filtering, cart functionality, and secure checkout.",
     image: "/placeholder.svg?height=600&width=800",
     tags: ["Next.js", "MongoDB", "Stripe", "Tailwind CSS"],
     category: "Web Development",
@@ -47,7 +68,8 @@ const ALL_PROJECTS = [
   {
     id: "2",
     title: "Healthcare Dashboard",
-    description: "An intuitive dashboard for healthcare professionals to monitor patient data and trends.",
+    description:
+      "An intuitive dashboard for healthcare professionals to monitor patient data and trends.",
     image: "/placeholder.svg?height=600&width=800",
     tags: ["React", "Node.js", "Chart.js", "Material UI"],
     category: "Dashboard",
@@ -61,7 +83,8 @@ const ALL_PROJECTS = [
   {
     id: "3",
     title: "Workflow Automation",
-    description: "Custom workflow automation solution that reduced manual processes by 85%.",
+    description:
+      "Custom workflow automation solution that reduced manual processes by 85%.",
     image: "/placeholder.svg?height=600&width=800",
     tags: ["Node.js", "Express", "MongoDB", "React"],
     category: "Automation",
@@ -75,7 +98,8 @@ const ALL_PROJECTS = [
   {
     id: "4",
     title: "Mobile Fitness App",
-    description: "A cross-platform fitness application with workout tracking and nutrition planning.",
+    description:
+      "A cross-platform fitness application with workout tracking and nutrition planning.",
     image: "/placeholder.svg?height=600&width=800",
     tags: ["React Native", "Firebase", "Redux", "Node.js"],
     category: "Mobile App",
@@ -91,7 +115,8 @@ const ALL_PROJECTS = [
   {
     id: "5",
     title: "Real Estate Platform",
-    description: "Property listing and management platform with advanced search and filtering capabilities.",
+    description:
+      "Property listing and management platform with advanced search and filtering capabilities.",
     image: "/placeholder.svg?height=600&width=800",
     tags: ["Next.js", "PostgreSQL", "Google Maps API", "Tailwind CSS"],
     category: "Web Development",
@@ -100,14 +125,20 @@ const ALL_PROJECTS = [
     year: "2023",
     isPaid: true,
     price: 399,
-    previewFeatures: ["Source Code", "Documentation", "3 Months Support", "Customization Guide"],
+    previewFeatures: [
+      "Source Code",
+      "Documentation",
+      "3 Months Support",
+      "Customization Guide",
+    ],
     liveUrl: "",
     videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   },
   {
     id: "6",
     title: "AI Content Generator",
-    description: "AI-powered content generation tool for marketing teams to create engaging copy.",
+    description:
+      "AI-powered content generation tool for marketing teams to create engaging copy.",
     image: "/placeholder.svg?height=600&width=800",
     tags: ["Python", "OpenAI", "React", "FastAPI"],
     category: "AI Integration",
@@ -116,67 +147,90 @@ const ALL_PROJECTS = [
     year: "2023",
     isPaid: true,
     price: 249,
-    previewFeatures: ["Source Code", "API Access", "Documentation", "1 Month Support"],
+    previewFeatures: [
+      "Source Code",
+      "API Access",
+      "Documentation",
+      "1 Month Support",
+    ],
     liveUrl: "",
     videoUrl: "",
   },
-]
+];
 
 // Add a filter for 'All' vs 'For Sale'
 const SALE_FILTERS = ["All", "For Sale"];
 
 export default function ProjectsPage() {
-  const [searchQuery, setSearchQuery] = useState("")
-  const [selectedCategories, setSelectedCategories] = useState<string[]>(["All"])
-  const [selectedTechnologies, setSelectedTechnologies] = useState<string[]>(["All"])
-  const [selectedYears, setSelectedYears] = useState<string[]>(["All"])
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([
+    "All",
+  ]);
+  const [selectedTechnologies, setSelectedTechnologies] = useState<string[]>([
+    "All",
+  ]);
+  const [selectedYears, setSelectedYears] = useState<string[]>(["All"]);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [saleFilter, setSaleFilter] = useState("All");
 
   // Filter projects based on search and filters
   const filteredProjects = ALL_PROJECTS.filter((project) => {
-    const matchesSearch = project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    const matchesSearch =
+      project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
+      project.tags.some((tag) =>
+        tag.toLowerCase().includes(searchQuery.toLowerCase())
+      );
 
-    const matchesCategory = selectedCategories.includes("All") || selectedCategories.includes(project.category)
-    const matchesTechnology = selectedTechnologies.includes("All") ||
-      project.tags.some(tag => selectedTechnologies.includes(tag))
-    const matchesYear = selectedYears.includes("All") || selectedYears.includes(project.year)
-    const matchesSale = saleFilter === "All" || (saleFilter === "For Sale" && project.isPaid);
+    const matchesCategory =
+      selectedCategories.includes("All") ||
+      selectedCategories.includes(project.category);
+    const matchesTechnology =
+      selectedTechnologies.includes("All") ||
+      project.tags.some((tag) => selectedTechnologies.includes(tag));
+    const matchesYear =
+      selectedYears.includes("All") || selectedYears.includes(project.year);
+    const matchesSale =
+      saleFilter === "All" || (saleFilter === "For Sale" && project.isPaid);
 
-    return matchesSearch && matchesCategory && matchesTechnology && matchesYear && matchesSale
-  })
+    return (
+      matchesSearch &&
+      matchesCategory &&
+      matchesTechnology &&
+      matchesYear &&
+      matchesSale
+    );
+  });
 
   const handleCategoryToggle = (category: string) => {
-    setSelectedCategories(prev =>
+    setSelectedCategories((prev) =>
       prev.includes(category)
-        ? prev.filter(c => c !== category)
+        ? prev.filter((c) => c !== category)
         : category === "All"
-          ? ["All"]
-          : prev.filter(c => c !== "All").concat(category)
-    )
-  }
+        ? ["All"]
+        : prev.filter((c) => c !== "All").concat(category)
+    );
+  };
 
   const handleTechnologyToggle = (technology: string) => {
-    setSelectedTechnologies(prev =>
+    setSelectedTechnologies((prev) =>
       prev.includes(technology)
-        ? prev.filter(t => t !== technology)
+        ? prev.filter((t) => t !== technology)
         : technology === "All"
-          ? ["All"]
-          : prev.filter(t => t !== "All").concat(technology)
-    )
-  }
+        ? ["All"]
+        : prev.filter((t) => t !== "All").concat(technology)
+    );
+  };
 
   const handleYearToggle = (year: string) => {
-    setSelectedYears(prev =>
+    setSelectedYears((prev) =>
       prev.includes(year)
-        ? prev.filter(y => y !== year)
+        ? prev.filter((y) => y !== year)
         : year === "All"
-          ? ["All"]
-          : prev.filter(y => y !== "All").concat(year)
-    )
-  }
+        ? ["All"]
+        : prev.filter((y) => y !== "All").concat(year)
+    );
+  };
 
   return (
     <div className="min-h-screen relative theme-transition">
@@ -203,8 +257,9 @@ export default function ProjectsPage() {
               Our Projects
             </h1>
             <p className="text-xl text-muted-foreground mb-8">
-              Explore our portfolio of successful projects that showcase our expertise in web development,
-              automation, and digital transformation.
+              Explore our portfolio of successful projects that showcase our
+              expertise in web development, automation, and digital
+              transformation.
             </p>
 
             {/* Search and Filters */}
@@ -223,14 +278,18 @@ export default function ProjectsPage() {
                 <div className="flex gap-2">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="outline" className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        className="flex items-center gap-2"
+                      >
                         <Filter className="h-4 w-4" />
                         Category
-                        {selectedCategories.length > 0 && selectedCategories[0] !== "All" && (
-                          <span className="ml-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
-                            {selectedCategories.length}
-                          </span>
-                        )}
+                        {selectedCategories.length > 0 &&
+                          selectedCategories[0] !== "All" && (
+                            <span className="ml-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
+                              {selectedCategories.length}
+                            </span>
+                          )}
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-56">
@@ -250,24 +309,32 @@ export default function ProjectsPage() {
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="outline" className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        className="flex items-center gap-2"
+                      >
                         <Filter className="h-4 w-4" />
                         Technology
-                        {selectedTechnologies.length > 0 && selectedTechnologies[0] !== "All" && (
-                          <span className="ml-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
-                            {selectedTechnologies.length}
-                          </span>
-                        )}
+                        {selectedTechnologies.length > 0 &&
+                          selectedTechnologies[0] !== "All" && (
+                            <span className="ml-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
+                              {selectedTechnologies.length}
+                            </span>
+                          )}
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-56">
-                      <DropdownMenuLabel>Filter by Technology</DropdownMenuLabel>
+                      <DropdownMenuLabel>
+                        Filter by Technology
+                      </DropdownMenuLabel>
                       <DropdownMenuSeparator />
                       {TECHNOLOGIES.map((technology) => (
                         <DropdownMenuCheckboxItem
                           key={technology}
                           checked={selectedTechnologies.includes(technology)}
-                          onCheckedChange={() => handleTechnologyToggle(technology)}
+                          onCheckedChange={() =>
+                            handleTechnologyToggle(technology)
+                          }
                         >
                           {technology}
                         </DropdownMenuCheckboxItem>
@@ -277,14 +344,18 @@ export default function ProjectsPage() {
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="outline" className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        className="flex items-center gap-2"
+                      >
                         <Filter className="h-4 w-4" />
                         Year
-                        {selectedYears.length > 0 && selectedYears[0] !== "All" && (
-                          <span className="ml-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
-                            {selectedYears.length}
-                          </span>
-                        )}
+                        {selectedYears.length > 0 &&
+                          selectedYears[0] !== "All" && (
+                            <span className="ml-1 rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary">
+                              {selectedYears.length}
+                            </span>
+                          )}
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-40">
@@ -349,7 +420,8 @@ export default function ProjectsPage() {
             <div className="text-center py-12">
               <h3 className="text-xl font-semibold mb-2">No projects found</h3>
               <p className="text-muted-foreground">
-                Try adjusting your search or filters to find what you're looking for.
+                Try adjusting your search or filters to find what you're looking
+                for.
               </p>
             </div>
           )}
@@ -358,5 +430,5 @@ export default function ProjectsPage() {
 
       <Footer />
     </div>
-  )
+  );
 }

@@ -1,12 +1,12 @@
-import Link from "next/link"
-import Image from "next/image"
-import { ArrowLeft, ExternalLink, Calendar, User, Tag } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import Navbar from "@/components/navbar"
-import Footer from "@/components/footer"
-import ParticleBackground from "@/components/particle-background"
-import RelatedProjects from "@/components/related-projects"
-import { Badge } from "@/components/ui/badge"
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowLeft, ExternalLink, Calendar, User, Tag } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Navbar from "@/components/layout/navbar";
+import Footer from "@/components/footer";
+import ParticleBackground from "@/components/particle-background";
+import RelatedProjects from "@/components/related-projects";
+import { Badge } from "@/components/ui/badge";
 
 // This would be fetched from your backend in a real implementation
 const getProjectData = (slug: string) => {
@@ -51,7 +51,7 @@ const getProjectData = (slug: string) => {
       "1 month of email support",
       "Installation guide",
       "Customization guide",
-      "Future updates"
+      "Future updates",
     ],
     testimonial: {
       quote:
@@ -59,20 +59,20 @@ const getProjectData = (slug: string) => {
       author: "Jane Smith",
       position: "Digital Director, Fashion Retailer",
     },
-  }
-}
+  };
+};
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
-  const project = getProjectData(params.slug)
+  const project = getProjectData(params.slug);
 
   return {
     title: `${project.title} | Garayn Projects`,
     description: project.description,
-  }
+  };
 }
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const project = getProjectData(params.slug)
+  const project = getProjectData(params.slug);
 
   return (
     <div className="min-h-screen relative theme-transition">
@@ -93,18 +93,27 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <div className="lg:col-span-2">
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-4">
-                  <h1 className="text-4xl md:text-5xl font-bold tracking-tighter gradient-text">{project.title}</h1>
+                  <h1 className="text-4xl md:text-5xl font-bold tracking-tighter gradient-text">
+                    {project.title}
+                  </h1>
                   {project.isPaid && (
                     <Badge className="text-lg px-4 py-2 bg-primary text-primary-foreground">
                       ${project.price}
                     </Badge>
                   )}
                 </div>
-                <p className="text-xl text-muted-foreground">{project.description}</p>
+                <p className="text-xl text-muted-foreground">
+                  {project.description}
+                </p>
               </div>
 
               <div className="relative w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden mb-8">
-                <Image src={project.image || "/placeholder.svg"} alt={project.title} fill className="object-cover" />
+                <Image
+                  src={project.image || "/placeholder.svg"}
+                  alt={project.title}
+                  fill
+                  className="object-cover"
+                />
                 {project.isPaid && (
                   <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
                     <div className="text-center text-white">
@@ -125,7 +134,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               {(!project.isPaid || project.gallery) && (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
                   {project.gallery.map((image, index) => (
-                    <div key={index} className="relative aspect-square rounded-lg overflow-hidden">
+                    <div
+                      key={index}
+                      className="relative aspect-square rounded-lg overflow-hidden"
+                    >
                       <Image
                         src={image || "/placeholder.svg"}
                         alt={`${project.title} gallery image ${index + 1}`}
@@ -139,16 +151,26 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
               {project.testimonial && (
                 <div className="glass-effect rounded-xl p-8 mb-12 relative">
-                  <div className="absolute -top-4 -left-4 text-4xl text-primary opacity-50">"</div>
-                  <blockquote className="text-lg italic mb-4">{project.testimonial.quote}</blockquote>
+                  <div className="absolute -top-4 -left-4 text-4xl text-primary opacity-50">
+                    "
+                  </div>
+                  <blockquote className="text-lg italic mb-4">
+                    {project.testimonial.quote}
+                  </blockquote>
                   <div className="flex items-center">
                     <div className="w-10 h-10 rounded-full bg-primary/20 mr-3"></div>
                     <div>
-                      <div className="font-semibold">{project.testimonial.author}</div>
-                      <div className="text-sm text-muted-foreground">{project.testimonial.position}</div>
+                      <div className="font-semibold">
+                        {project.testimonial.author}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        {project.testimonial.position}
+                      </div>
                     </div>
                   </div>
-                  <div className="absolute -bottom-4 -right-4 text-4xl text-primary opacity-50">"</div>
+                  <div className="absolute -bottom-4 -right-4 text-4xl text-primary opacity-50">
+                    "
+                  </div>
                 </div>
               )}
             </div>
@@ -157,9 +179,13 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               <div className="glass-effect rounded-xl p-6 sticky top-32">
                 {project.isPaid ? (
                   <>
-                    <h3 className="text-xl font-semibold mb-6">Purchase Project</h3>
+                    <h3 className="text-xl font-semibold mb-6">
+                      Purchase Project
+                    </h3>
                     <div className="space-y-6">
-                      <div className="text-3xl font-bold text-primary mb-4">${project.price}</div>
+                      <div className="text-3xl font-bold text-primary mb-4">
+                        ${project.price}
+                      </div>
 
                       <div className="space-y-4">
                         <h4 className="font-medium">What's Included:</h4>
@@ -184,14 +210,18 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                   </>
                 ) : (
                   <>
-                    <h3 className="text-xl font-semibold mb-6">Project Details</h3>
+                    <h3 className="text-xl font-semibold mb-6">
+                      Project Details
+                    </h3>
                     <div className="space-y-6">
                       <div className="flex items-start">
                         <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3">
                           <User className="h-5 w-5 text-primary" />
                         </div>
                         <div>
-                          <div className="text-sm text-muted-foreground">Client</div>
+                          <div className="text-sm text-muted-foreground">
+                            Client
+                          </div>
                           <div className="font-medium">{project.client}</div>
                         </div>
                       </div>
@@ -201,7 +231,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                           <Calendar className="h-5 w-5 text-primary" />
                         </div>
                         <div>
-                          <div className="text-sm text-muted-foreground">Timeline</div>
+                          <div className="text-sm text-muted-foreground">
+                            Timeline
+                          </div>
                           <div className="font-medium">
                             {project.year} • {project.duration}
                           </div>
@@ -213,16 +245,23 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                           <Tag className="h-5 w-5 text-primary" />
                         </div>
                         <div>
-                          <div className="text-sm text-muted-foreground">Category</div>
+                          <div className="text-sm text-muted-foreground">
+                            Category
+                          </div>
                           <div className="font-medium">{project.category}</div>
                         </div>
                       </div>
 
                       <div>
-                        <div className="text-sm text-muted-foreground mb-2">Technologies</div>
+                        <div className="text-sm text-muted-foreground mb-2">
+                          Technologies
+                        </div>
                         <div className="flex flex-wrap gap-2">
                           {project.tags.map((tag) => (
-                            <span key={tag} className="text-xs px-2 py-1 rounded-full bg-secondary/10 text-secondary">
+                            <span
+                              key={tag}
+                              className="text-xs px-2 py-1 rounded-full bg-secondary/10 text-secondary"
+                            >
                               {tag}
                             </span>
                           ))}
@@ -253,5 +292,5 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
       <Footer />
     </div>
-  )
+  );
 }
